@@ -286,6 +286,9 @@ register(CardParser(
 ```
 最後に `parsers/__init__.py` の import に1行足せば有効化される。付属の
 `parsers/smcc.py`（三井住友）と `parsers/jcb.py` が実装例。
+見出し語を持たない書式（利用先・日時・金額の行が並ぶだけ）の例として
+`parsers/paypay.py`（PayPayカード「利用速報」）も同梱している。この場合は
+`CardParser` を継承して `parse()` だけ差し替える。
 
 ### 既知の制約（取消メールの突合せ）
 取消メールと元取引の対応付けは、メール ID ではなく金額・店舗・利用日による
